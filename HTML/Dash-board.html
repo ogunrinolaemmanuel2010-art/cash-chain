@@ -1,0 +1,2034 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cash Chain Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../CSS/Dash-board.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#overview" data-view-link="overview">
+      <span class="brand-mark">CC</span>
+      <span>
+        <strong>Cash Chain</strong>
+        <small>Digital banking</small>
+      </span>
+    </a>
+
+    <nav class="nav-list">
+      <button class="nav-link active" type="button" data-view-link="overview" title="Overview">
+        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+        Overview
+      </button>
+      <button class="nav-link" type="button" data-view-link="transfers" title="Transfers">
+        <svg viewBox="0 0 24 24"><path d="M7 7h11"/><path d="m15 4 3 3-3 3"/><path d="M17 17H6"/><path d="m9 14-3 3 3 3"/></svg>
+        Transfers
+      </button>
+      <button class="nav-link" type="button" data-view-link="transactions" title="Transactions">
+        <svg viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        Transactions
+      </button>
+      <button class="nav-link" type="button" data-view-link="cards" title="Cards">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        Cards
+      </button>
+      <button class="nav-link" type="button" data-view-link="insights" title="Insights">
+        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></svg>
+        Insights
+      </button>
+      <button class="nav-link" type="button" data-view-link="settings" title="Settings">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.06.06a2.1 2.1 0 1 1-2.98 2.98l-.06-.06A1.8 1.8 0 0 0 15 19.4a1.8 1.8 0 0 0-1 .6l-.04.04a2.1 2.1 0 1 1-2.98-2.98l.06-.06A1.8 1.8 0 0 0 10.6 15a1.8 1.8 0 0 0-1.98-.36l-.08.03a2.1 2.1 0 1 1-1.6-3.88l.08-.03A1.8 1.8 0 0 0 8.1 9a1.8 1.8 0 0 0-.6-1l-.04-.04a2.1 2.1 0 1 1 2.98-2.98l.06.06A1.8 1.8 0 0 0 12 4.6a1.8 1.8 0 0 0 1-.6l.04-.04a2.1 2.1 0 1 1 2.98 2.98l-.06.06A1.8 1.8 0 0 0 15.4 9c0 .75.44 1.43 1.12 1.72l.08.03a2.1 2.1 0 1 1-1.6 3.88l-.08-.03A1.8 1.8 0 0 0 15 15Z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <button class="logout" type="button" id="logoutBtn">Sign out</button>
+  </aside>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Online banking dashboard</p>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" type="button" title="Notifications" id="notifyBtn">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+        <button class="user-pill" type="button" data-view-link="settings" title="Profile">
+          <span id="userInitials">CC</span>
+          <div>
+            <strong id="userName">Cash Chain User</strong>
+            <small id="userEmail">user@cashchain.com</small>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <section class="view active" id="overview">
+      <div class="hero-grid">
+        <article class="balance-panel interactive-card">
+          <div class="balance-head">
+            <div>
+              <p>Available balance</p>
+              <h2 id="balanceValue">$0</h2>
+            </div>
+            <div class="balance-tools">
+              <button class="card-icon-button" type="button" title="Toggle balance" id="toggleBalanceBtn">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <span class="status-pill" id="cardStatus">Card active</span>
+            </div>
+          </div>
+          <div class="account-line">
+            <span>Account number</span>
+            <button type="button" id="copyAccountBtn">1024 883 013</button>
+          </div>
+          <div class="card-strip">
+            <span>Cash Chain Platinum</span>
+            <strong id="maskedCard">5522 01** **** 8304</strong>
+          </div>
+        </article>
+
+        <article class="panel quick-panel">
+          <div class="panel-head">
+            <h2>Quick actions</h2>
+            <span class="live-dot">Live</span>
+          </div>
+          <div class="quick-actions">
+            <button type="button" data-view-link="transfers">
+              <svg viewBox="0 0 24 24"><path d="M7 7h11"/><path d="m15 4 3 3-3 3"/><path d="M17 17H6"/><path d="m9 14-3 3 3 3"/></svg>
+              Transfer
+            </button>
+            <button type="button" data-modal="depositModal">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              Deposit
+            </button>
+            <button type="button" data-modal="billModal">
+              <svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2Z"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>
+              Bills
+            </button>
+            <button type="button" data-modal="goalModal">
+              <svg viewBox="0 0 24 24"><path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-5"/></svg>
+              Goal
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Recent activity</h2>
+            <button type="button" class="text-button" data-view-link="transactions">View all</button>
+          </div>
+          <div class="transaction-list" id="recentTransactions"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Monthly summary</h2>
+          </div>
+          <div class="summary-list" id="summaryList"></div>
+        </article>
+      </div>
+
+      <div class="wide-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Savings goals</h2>
+            <button class="text-button" type="button" data-modal="goalModal">New goal</button>
+          </div>
+          <div class="goal-list" id="goalList"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Scheduled payments</h2>
+          </div>
+          <div class="schedule-list" id="scheduleList"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="transfers">
+      <div class="transfer-layout">
+        <article class="panel transfer-panel">
+          <div class="panel-head">
+            <h2>Send money</h2>
+            <span class="soft-pill">Dollar transfers</span>
+          </div>
+          <form id="transferForm" class="form-grid">
+            <label>Bank search
+              <div class="combo-box">
+                <input type="search" id="bankSearch" placeholder="Search 40+ banks" autocomplete="off" required>
+                <input type="hidden" id="selectedBank">
+                <div class="bank-results" id="bankResults"></div>
+              </div>
+            </label>
+            <label>Recipient name
+              <input type="text" id="transferName" placeholder="Recipient full name" required>
+            </label>
+            <label>Account number
+              <input type="text" id="transferAccount" inputmode="numeric" placeholder="0123456789" required>
+            </label>
+            <label>Amount
+              <input type="number" id="transferAmount" min="1" step="1" placeholder="250" required>
+            </label>
+            <label>Narration
+              <input type="text" id="transferNote" placeholder="Optional note">
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="saveRecipient" checked>
+              Save recipient as beneficiary
+            </label>
+            <button class="primary-button" type="submit">Send transfer</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Saved recipients</h2>
+            <span id="bankCount">Search enabled</span>
+          </div>
+          <div class="beneficiary-list" id="transferBeneficiaryList"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="transactions">
+      <article class="panel">
+        <div class="panel-head tools-head">
+          <h2>All transactions</h2>
+          <div class="filters">
+            <input type="search" id="transactionSearch" placeholder="Search activity">
+            <select id="transactionFilter">
+              <option value="all">All</option>
+              <option value="credit">Credits</option>
+              <option value="debit">Debits</option>
+            </select>
+          </div>
+        </div>
+        <div class="transaction-list" id="allTransactions"></div>
+      </article>
+    </section>
+
+    <section class="view" id="cards">
+      <div class="cards-grid">
+        <article class="bank-card interactive-card">
+          <span>Cash Chain Platinum</span>
+          <strong id="cardBalance">$0</strong>
+          <p id="cardNumber">5522 0188 3641 8304</p>
+          <div>
+            <small id="cardHolder">CASH CHAIN USER</small>
+            <small>09/29</small>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Card controls</h2>
+          <label class="switch-row"><span>Freeze debit card</span><input type="checkbox" id="freezeCard"></label>
+          <label class="switch-row"><span>Online payments</span><input type="checkbox" id="onlinePayments" checked></label>
+          <label class="switch-row"><span>ATM withdrawals</span><input type="checkbox" id="atmWithdrawals" checked></label>
+          <label class="switch-row"><span>International payments</span><input type="checkbox" id="internationalPayments" checked></label>
+        </article>
+      </div>
+      <div class="wide-grid">
+        <article class="panel">
+          <h2>Card limits</h2>
+          <div class="limit-list">
+            <div><span>Daily transfer</span><strong>$250,000</strong><i style="--fill:18%"></i></div>
+            <div><span>Online spend</span><strong>$100,000</strong><i style="--fill:24%"></i></div>
+            <div><span>ATM cash</span><strong>$25,000</strong><i style="--fill:12%"></i></div>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Security checks</h2>
+          <div class="security-grid">
+            <span>2FA enabled</span>
+            <span>Device trusted</span>
+            <span>PIN protected</span>
+            <span>Fraud alerts on</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="insights">
+      <div class="insight-grid">
+        <article class="panel">
+          <h2>Spending trend</h2>
+          <div class="chart-bars" id="chartBars"></div>
+        </article>
+        <article class="panel">
+          <h2>Cash flow health</h2>
+          <div class="health-ring"><span id="healthScore">92%</span></div>
+          <p class="muted-text">Your income is staying ahead of spending. Keep emergency savings above 20%.</p>
+        </article>
+      </div>
+      <div class="wide-grid">
+        <article class="panel">
+          <h2>Exchange desk</h2>
+          <div class="exchange-grid">
+            <div><span>USD / EUR</span><strong>0.92</strong></div>
+            <div><span>USD / GBP</span><strong>0.79</strong></div>
+            <div><span>USD / CAD</span><strong>1.37</strong></div>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Budget alerts</h2>
+          <div class="alert-list">
+            <p>Dining is 64% of its monthly budget.</p>
+            <p>Subscriptions renew in 3 days.</p>
+            <p>Travel goal needs $420 this month.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="settings">
+      <div class="settings-grid">
+        <article class="panel profile-card">
+          <h2>Profile</h2>
+          <div class="profile-hero">
+            <span id="profileAvatar">CC</span>
+            <div>
+              <strong id="profileDisplayName">Cash Chain User</strong>
+              <small id="profileDisplayEmail">user@cashchain.com</small>
+            </div>
+          </div>
+          <div class="profile-meta">
+            <p><span>Phone</span><strong id="profileDisplayPhone">Not added</strong></p>
+            <p><span>Account</span><strong id="profileDisplayAccount">1024 8830</strong></p>
+          </div>
+          <h2>Edit profile</h2>
+          <form id="profileForm" class="form-grid">
+            <label>Full name<input type="text" id="profileName" required></label>
+            <label>Email address<input type="email" id="profileEmail" required></label>
+            <label>Phone number<input type="tel" id="profilePhone"></label>
+            <button class="primary-button" type="submit">Save profile</button>
+          </form>
+        </article>
+        <article class="panel">
+          <h2>Beneficiaries</h2>
+          <div class="beneficiary-list" id="beneficiaryList"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-nav" aria-label="Mobile navigation">
+    <button class="active" type="button" data-view-link="overview" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></button>
+    <button type="button" data-view-link="transfers" title="Send"><svg viewBox="0 0 24 24"><path d="M7 7h11"/><path d="m15 4 3 3-3 3"/><path d="M17 17H6"/><path d="m9 14-3 3 3 3"/></svg></button>
+    <button type="button" data-view-link="transactions" title="Activity"><svg viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></button>
+    <button type="button" data-view-link="cards" title="Cards"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></button>
+    <button type="button" data-view-link="insights" title="Stats"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></svg></button>
+  </div>
+
+  <div class="modal" id="depositModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-modal" type="button" data-close-modal>&times;</button>
+      <h2>Deposit funds</h2>
+      <form id="depositForm" class="form-grid">
+        <label>Amount<input type="number" id="depositAmount" min="1" step="1" placeholder="1000" required></label>
+        <label>PayPal email<input type="email" id="depositPaypal" placeholder="paypal@example.com" required></label>
+        <label class="check-row transfer-confirm">
+          <input type="checkbox" id="depositTransferred" required>
+          I've transferred the money from PayPal
+        </label>
+        <button class="primary-button" type="submit">Add funds</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="billModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-modal" type="button" data-close-modal>&times;</button>
+      <h2>Pay bill</h2>
+      <form id="billForm" class="form-grid">
+        <label>Bill type
+          <select id="billType">
+            <option>Electricity</option>
+            <option>Internet</option>
+            <option>Mobile top-up</option>
+            <option>Cable TV</option>
+            <option>Insurance</option>
+          </select>
+        </label>
+        <label>Customer ID or phone<input type="text" id="billCustomer" placeholder="Customer reference" required></label>
+        <label>Amount<input type="number" id="billAmount" min="1" step="1" placeholder="85" required></label>
+        <button class="primary-button" type="submit">Pay bill</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="goalModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-modal" type="button" data-close-modal>&times;</button>
+      <h2>Create savings goal</h2>
+      <form id="goalForm" class="form-grid">
+        <label>Goal name<input type="text" id="goalName" placeholder="Vacation, laptop, rent" required></label>
+        <label>Target amount<input type="number" id="goalTarget" min="1" step="1" placeholder="2500" required></label>
+        <label>Initial deposit<input type="number" id="goalDeposit" min="0" step="1" placeholder="100"></label>
+        <button class="primary-button" type="submit">Create goal</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'cashChainDashboardV3';
+    const SESSION_KEY = 'cashChainSession';
+
+    const BANKS = [
+      'Cash Chain Bank', 'Chase Bank', 'Bank of America', 'Wells Fargo', 'Citibank', 'Capital One',
+      'U.S. Bank', 'PNC Bank', 'TD Bank', 'Truist Bank', 'Goldman Sachs Bank', 'Morgan Stanley Private Bank',
+      'American Express National Bank', 'Ally Bank', 'Discover Bank', 'Synchrony Bank', 'Fifth Third Bank',
+      'KeyBank', 'Citizens Bank', 'Regions Bank', 'Huntington Bank', 'M&T Bank', 'BMO Bank', 'First Citizens Bank',
+      'Santander Bank', 'Comerica Bank', 'Zions Bank', 'SoFi Bank', 'Varo Bank', 'Chime Financial',
+      'Revolut Bank', 'Wise Business', 'Monzo Bank', 'Starling Bank', 'Barclays', 'HSBC', 'Lloyds Bank',
+      'NatWest', 'Deutsche Bank', 'BNP Paribas', 'Standard Chartered', 'Zenith Bank', 'GTBank',
+      'Access Bank', 'First Bank', 'UBA', 'Fidelity Bank', 'Stanbic IBTC', 'Wema Bank', 'Sterling Bank'
+    ];
+
+    function uid() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return `cc-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    const starterState = {
+      profile: {
+        name: 'Cash Chain User',
+        email: 'user@cashchain.com',
+        phone: '+1 555 010 4400',
+        account: '1024 8830',
+        card: '5522 0188 3641 8304'
+      },
+      balance: 100,
+      hideBalance: false,
+      cardFrozen: false,
+      onlinePayments: true,
+      atmWithdrawals: true,
+      internationalPayments: true,
+      beneficiaries: [
+        { id: uid(), name: 'Ada Okafor', bank: 'Chase Bank', account: '2049183001' },
+        { id: uid(), name: 'Musa Bello', bank: 'Bank of America', account: '0184439022' },
+        { id: uid(), name: 'Taylor Brooks', bank: 'Capital One', account: '6629011147' }
+      ],
+      goals: [
+        { id: uid(), name: 'Emergency fund', target: 10000, saved: 6400 },
+        { id: uid(), name: 'Travel reserve', target: 3500, saved: 1250 }
+      ],
+      transactions: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      const session = readSession();
+      const key = getStorageKey(session?.email);
+      const saved = localStorage.getItem(key);
+      const hasSavedState = Boolean(saved);
+      let next = saved ? JSON.parse(saved) : starterState;
+      next = {
+        ...starterState,
+        ...next,
+        profile: { ...starterState.profile, ...(next.profile || {}) },
+        beneficiaries: next.beneficiaries || starterState.beneficiaries,
+        goals: next.goals || starterState.goals,
+        transactions: next.transactions || starterState.transactions
+      };
+      if (session) {
+        next.profile.name = session.displayName || next.profile.name;
+        next.profile.email = session.email || next.profile.email;
+        next.profile.phone = session.phone || next.profile.phone;
+        if (!hasSavedState) next.profile.account = generateAccountNumber(session.email);
+      }
+      return next;
+    }
+
+    function getStorageKey(email) {
+      return `${STORAGE_KEY}:${(email || 'guest').toLowerCase()}`;
+    }
+
+    function generateAccountNumber(email) {
+      let hash = 0;
+      const value = String(email || 'cash-chain');
+      for (let i = 0; i < value.length; i++) hash = ((hash << 5) - hash) + value.charCodeAt(i);
+      const number = String(Math.abs(hash) % 90000000 + 10000000);
+      return `${number.slice(0, 4)} ${number.slice(4)}`;
+    }
+
+    function readSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY));
+      } catch {
+        return null;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(getStorageKey(state.profile.email), JSON.stringify(state));
+    }
+
+    function money(amount) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+      }).format(Number(amount || 0));
+    }
+
+    function alertBox(icon, title, text) {
+      if (window.Swal) {
+        Swal.fire({
+          icon,
+          title,
+          text,
+          background: '#111827',
+          color: '#fff',
+          confirmButtonColor: '#00c853'
+        });
+      } else {
+        showToast(text || title);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function render() {
+      const hidden = state.hideBalance;
+      const balanceText = hidden ? '$****' : money(state.balance);
+      const initials = state.profile.name.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase() || 'CC';
+
+      document.getElementById('balanceValue').textContent = balanceText;
+      document.getElementById('cardBalance').textContent = balanceText;
+      document.getElementById('userInitials').textContent = initials;
+      document.getElementById('userName').textContent = state.profile.name;
+      document.getElementById('userEmail').textContent = state.profile.email;
+      document.getElementById('profileName').value = state.profile.name;
+      document.getElementById('profileEmail').value = state.profile.email;
+      document.getElementById('profilePhone').value = state.profile.phone;
+      document.getElementById('profileAvatar').textContent = initials;
+      document.getElementById('profileDisplayName').textContent = state.profile.name;
+      document.getElementById('profileDisplayEmail').textContent = state.profile.email;
+      document.getElementById('profileDisplayPhone').textContent = state.profile.phone || 'Not added';
+      document.getElementById('profileDisplayAccount').textContent = state.profile.account;
+      document.getElementById('copyAccountBtn').textContent = state.profile.account;
+      document.getElementById('cardNumber').textContent = state.profile.card;
+      document.getElementById('cardHolder').textContent = state.profile.name.toUpperCase();
+      document.getElementById('maskedCard').textContent = maskCard(state.profile.card);
+      document.getElementById('freezeCard').checked = state.cardFrozen;
+      document.getElementById('onlinePayments').checked = state.onlinePayments;
+      document.getElementById('atmWithdrawals').checked = state.atmWithdrawals;
+      document.getElementById('internationalPayments').checked = state.internationalPayments;
+      document.getElementById('cardStatus').textContent = state.cardFrozen ? 'Card frozen' : 'Card active';
+      document.getElementById('cardStatus').classList.toggle('danger', state.cardFrozen);
+
+      renderTransactions();
+      renderBeneficiaries();
+      renderSummary();
+      renderGoals();
+      renderSchedule();
+      renderBanks();
+      renderChart();
+      saveState();
+    }
+
+    function sumBy(type) {
+      return state.transactions.filter(tx => tx.type === type).reduce((total, tx) => total + Number(tx.amount || 0), 0);
+    }
+
+    function maskCard(card) {
+      const clean = card.replace(/\s/g, '');
+      return `${clean.slice(0, 4)} ${clean.slice(4, 6)}** **** ${clean.slice(-4)}`;
+    }
+
+    function transactionRow(tx) {
+      const sign = tx.type === 'credit' ? '+' : '-';
+      const date = new Date(tx.date).toLocaleString();
+      return `
+        <div class="transaction-row">
+          <div class="transaction-left">
+            <span class="transaction-icon ${tx.type}">
+              <svg viewBox="0 0 24 24">${tx.type === 'credit' ? '<path d="M12 5v14"/><path d="M5 12h14"/>' : '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'}</svg>
+            </span>
+            <div>
+              <strong>${tx.title}</strong>
+              <small>${tx.note || date}</small>
+            </div>
+          </div>
+          <div class="transaction-amount ${tx.type}">
+            <strong>${sign} ${money(tx.amount)}</strong>
+            <small>${date}</small>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTransactions() {
+      const search = document.getElementById('transactionSearch')?.value.toLowerCase() || '';
+      const filter = document.getElementById('transactionFilter')?.value || 'all';
+      const filtered = state.transactions.filter(tx => {
+        const matchesType = filter === 'all' || tx.type === filter;
+        const matchesSearch = `${tx.title} ${tx.note}`.toLowerCase().includes(search);
+        return matchesType && matchesSearch;
+      });
+      document.getElementById('recentTransactions').innerHTML = state.transactions.slice(0, 5).map(transactionRow).join('') || emptyState('No transactions yet.');
+      document.getElementById('allTransactions').innerHTML = filtered.map(transactionRow).join('') || emptyState('No matching transactions.');
+    }
+
+    function renderBeneficiaries() {
+      const html = state.beneficiaries.map(person => `
+        <div class="beneficiary-row">
+          <span>${person.name.slice(0, 2).toUpperCase()}</span>
+          <div>
+            <strong>${person.name}</strong>
+            <small>${person.bank} - ${person.account}</small>
+          </div>
+          <button type="button" data-send-to="${person.id}">Send</button>
+        </div>
+      `).join('') || emptyState('No saved beneficiaries.');
+      document.getElementById('beneficiaryList').innerHTML = html;
+      document.getElementById('transferBeneficiaryList').innerHTML = html;
+    }
+
+    function renderSummary() {
+      const debits = state.transactions.filter(tx => tx.type === 'debit');
+      const groups = debits.reduce((acc, tx) => {
+        const key = tx.title.includes('Bill') ? 'Bills' : tx.title.includes('Transfer') ? 'Transfers' : 'Card spend';
+        acc[key] = (acc[key] || 0) + tx.amount;
+        return acc;
+      }, {});
+      document.getElementById('summaryList').innerHTML = ['Transfers', 'Bills', 'Card spend'].map(name => `
+        <div class="summary-row">
+          <span>${name}</span>
+          <strong>${money(groups[name] || 0)}</strong>
+        </div>
+      `).join('');
+    }
+
+    function renderGoals() {
+      document.getElementById('goalList').innerHTML = state.goals.map(goal => {
+        const percent = Math.min(100, Math.round((goal.saved / goal.target) * 100));
+        return `
+          <div class="goal-row">
+            <div>
+              <strong>${goal.name}</strong>
+              <small>${money(goal.saved)} of ${money(goal.target)}</small>
+            </div>
+            <span>${percent}%</span>
+            <i style="--fill:${percent}%"></i>
+          </div>
+        `;
+      }).join('') || emptyState('No savings goals yet.');
+    }
+
+    function renderSchedule() {
+      const items = [
+        ['Netflix', '$18', 'Tomorrow'],
+        ['Rent transfer', '$1,400', 'Jun 1'],
+        ['Insurance', '$120', 'Jun 5'],
+        ['Cloud storage', '$11', 'Jun 8']
+      ];
+      document.getElementById('scheduleList').innerHTML = items.map(item => `
+        <div class="schedule-row"><span>${item[0]}</span><strong>${item[1]}</strong><small>${item[2]}</small></div>
+      `).join('');
+    }
+
+    function renderBanks(query = '') {
+      const q = query.toLowerCase();
+      const matches = BANKS.filter(bank => bank.toLowerCase().includes(q));
+      const resultHtml = matches.slice(0, 10).map(bank => `<button type="button" data-bank="${bank}">${bank}</button>`).join('');
+      document.getElementById('bankResults').innerHTML = resultHtml || '<p>No banks found</p>';
+      document.getElementById('bankCount').textContent = `${matches.length} banks available`;
+    }
+
+    function renderChart() {
+      const values = [40, 62, 28, 74, 52, 88, 46, 68];
+      document.getElementById('chartBars').innerHTML = values.map((value, index) => `
+        <span style="--height:${value}%"><small>${['M', 'T', 'W', 'T', 'F', 'S', 'S', 'N'][index]}</small></span>
+      `).join('');
+    }
+
+    function emptyState(text) {
+      return `<div class="empty-state">${text}</div>`;
+    }
+
+    function addTransaction(type, title, amount, note) {
+      const value = Number(amount);
+      if (!Number.isFinite(value) || value <= 0) {
+        alertBox('warning', 'Invalid amount', 'Enter a valid dollar amount.');
+        return false;
+      }
+      if (type === 'debit' && state.balance < value) {
+        alertBox('error', 'Insufficient balance', 'Your Cash Chain balance cannot cover this payment.');
+        return false;
+      }
+      if (type === 'debit' && state.cardFrozen) {
+        alertBox('warning', 'Card is frozen', 'Unfreeze your card before sending money.');
+        return false;
+      }
+      state.balance += type === 'credit' ? value : -value;
+      state.transactions.unshift({
+        id: uid(),
+        type,
+        title,
+        amount: value,
+        note,
+        date: new Date().toISOString()
+      });
+      render();
+      return true;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.getElementById(id).setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function switchView(id) {
+      document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === id));
+      document.querySelectorAll('[data-view-link]').forEach(link => link.classList.toggle('active', link.dataset.viewLink === id));
+      document.getElementById('pageTitle').textContent = id.charAt(0).toUpperCase() + id.slice(1);
+      window.location.hash = id;
+    }
+
+    function chooseBank(bank) {
+      document.getElementById('bankSearch').value = bank;
+      document.getElementById('selectedBank').value = bank;
+      document.getElementById('bankResults').classList.remove('open');
+      showToast(`${bank} selected`);
+    }
+
+    document.querySelectorAll('[data-view-link]').forEach(button => {
+      button.addEventListener('click', () => switchView(button.dataset.viewLink));
+    });
+
+    document.querySelectorAll('[data-modal]').forEach(button => {
+      button.addEventListener('click', () => openModal(button.dataset.modal));
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(button => {
+      button.addEventListener('click', () => closeModal(button.closest('.modal')));
+    });
+
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', event => {
+        if (event.target === modal) closeModal(modal);
+      });
+    });
+
+    document.getElementById('bankSearch').addEventListener('input', event => {
+      document.getElementById('selectedBank').value = '';
+      document.getElementById('bankResults').classList.add('open');
+      renderBanks(event.target.value);
+    });
+
+    document.getElementById('bankSearch').addEventListener('focus', () => {
+      document.getElementById('bankResults').classList.add('open');
+      renderBanks(document.getElementById('bankSearch').value);
+    });
+
+    document.getElementById('bankResults').addEventListener('click', event => {
+      const button = event.target.closest('[data-bank]');
+      if (button) chooseBank(button.dataset.bank);
+    });
+
+    document.getElementById('depositForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const amount = document.getElementById('depositAmount').value;
+      const paypalEmail = document.getElementById('depositPaypal').value.trim();
+      const transferred = document.getElementById('depositTransferred').checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(paypalEmail)) {
+        alertBox('warning', 'PayPal email required', 'Enter a valid PayPal email to deposit funds.');
+        return;
+      }
+      if (!transferred) {
+        alertBox('warning', 'Transfer confirmation needed', 'Tick the checkbox after you have transferred the money.');
+        return;
+      }
+      if (addTransaction('credit', 'PayPal Deposit', amount, paypalEmail)) {
+        event.target.reset();
+        closeModal(document.getElementById('depositModal'));
+        alertBox('success', 'Deposit successful', `${money(amount)} from ${paypalEmail} has been added to your balance.`);
+      }
+    });
+
+    document.getElementById('transferForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const bank = document.getElementById('selectedBank').value || document.getElementById('bankSearch').value;
+      const name = document.getElementById('transferName').value.trim();
+      const account = document.getElementById('transferAccount').value.trim();
+      const amount = document.getElementById('transferAmount').value;
+      const note = document.getElementById('transferNote').value || `To ${name} at ${bank}`;
+
+      if (!BANKS.includes(bank)) {
+        alertBox('warning', 'Choose a bank', 'Search and select a bank from the bank list.');
+        return;
+      }
+      if (!/^\d{8,14}$/.test(account)) {
+        alertBox('warning', 'Check account number', 'Account number should be 8 to 14 digits.');
+        return;
+      }
+
+      if (addTransaction('debit', 'Bank Transfer', amount, note)) {
+        if (document.getElementById('saveRecipient').checked) {
+          state.beneficiaries.unshift({ id: uid(), name, bank, account });
+        }
+        event.target.reset();
+        render();
+        alertBox('success', 'Transfer completed', `${money(amount)} was sent to ${name}.`);
+      }
+    });
+
+    document.getElementById('billForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const billType = document.getElementById('billType').value;
+      const customer = document.getElementById('billCustomer').value;
+      const amount = document.getElementById('billAmount').value;
+      if (addTransaction('debit', `${billType} Bill`, amount, customer)) {
+        event.target.reset();
+        closeModal(document.getElementById('billModal'));
+        alertBox('success', 'Bill paid', `${billType} payment of ${money(amount)} is complete.`);
+      }
+    });
+
+    document.getElementById('goalForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('goalName').value;
+      const target = Number(document.getElementById('goalTarget').value);
+      const deposit = Number(document.getElementById('goalDeposit').value || 0);
+      if (deposit > state.balance) {
+        alertBox('error', 'Not enough balance', 'Reduce the initial deposit and try again.');
+        return;
+      }
+      state.balance -= deposit;
+      state.goals.unshift({ id: uid(), name, target, saved: deposit });
+      if (deposit > 0) {
+        state.transactions.unshift({ id: uid(), type: 'debit', title: 'Savings Goal', note: name, amount: deposit, date: new Date().toISOString() });
+      }
+      event.target.reset();
+      closeModal(document.getElementById('goalModal'));
+      render();
+      alertBox('success', 'Goal created', `${name} is now being tracked.`);
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', event => {
+      event.preventDefault();
+      state.profile.name = document.getElementById('profileName').value;
+      state.profile.email = document.getElementById('profileEmail').value;
+      state.profile.phone = document.getElementById('profilePhone').value;
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ displayName: state.profile.name, email: state.profile.email, phone: state.profile.phone }));
+      const profiles = JSON.parse(localStorage.getItem('cashChainProfiles') || '{}');
+      profiles[state.profile.email.toLowerCase()] = {
+        displayName: state.profile.name,
+        email: state.profile.email,
+        phone: state.profile.phone
+      };
+      localStorage.setItem('cashChainProfiles', JSON.stringify(profiles));
+      render();
+      alertBox('success', 'Profile updated', 'Your account details were saved.');
+    });
+
+    function handleBeneficiarySend(event) {
+      const target = event.target.closest('[data-send-to]');
+      if (!target) return;
+      const person = state.beneficiaries.find(item => item.id === target.dataset.sendTo);
+      switchView('transfers');
+      chooseBank(person.bank);
+      document.getElementById('transferName').value = person.name;
+      document.getElementById('transferAccount').value = person.account;
+      document.getElementById('transferAmount').focus();
+    }
+
+    document.getElementById('beneficiaryList').addEventListener('click', handleBeneficiarySend);
+    document.getElementById('transferBeneficiaryList').addEventListener('click', handleBeneficiarySend);
+
+    document.getElementById('copyAccountBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(state.profile.account.replace(/\s/g, ''));
+        alertBox('success', 'Copied', 'Account number copied to clipboard.');
+      } catch {
+        showToast(state.profile.account);
+      }
+    });
+
+    document.getElementById('toggleBalanceBtn').addEventListener('click', () => {
+      state.hideBalance = !state.hideBalance;
+      render();
+    });
+
+    document.getElementById('notifyBtn').addEventListener('click', () => {
+      alertBox('info', 'Notifications', 'No new security alerts. Your account is protected.');
+    });
+
+    document.getElementById('freezeCard').addEventListener('change', event => {
+      state.cardFrozen = event.target.checked;
+      render();
+      alertBox('info', state.cardFrozen ? 'Card frozen' : 'Card active', state.cardFrozen ? 'Transfers and card spending are paused.' : 'Your card is ready for payments.');
+    });
+
+    ['onlinePayments', 'atmWithdrawals', 'internationalPayments'].forEach(id => {
+      document.getElementById(id).addEventListener('change', event => {
+        state[id] = event.target.checked;
+        render();
+      });
+    });
+
+    document.getElementById('transactionSearch').addEventListener('input', renderTransactions);
+    document.getElementById('transactionFilter').addEventListener('change', renderTransactions);
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.href = '../index.html';
+    });
+
+    if (window.location.hash) {
+      const target = window.location.hash.replace('#', '');
+      if (document.getElementById(target)) switchView(target);
+    }
+
+    render();
+  </script>
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cash Chain Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../CSS/Dash-board.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#overview" data-view-link="overview">
+      <span class="brand-mark">CC</span>
+      <span>
+        <strong>Cash Chain</strong>
+        <small>Digital banking</small>
+      </span>
+    </a>
+
+    <nav class="nav-list">
+      <button class="nav-link active" type="button" data-view-link="overview" title="Overview">
+        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+        Overview
+      </button>
+      <button class="nav-link" type="button" data-view-link="transfers" title="Transfers">
+        <svg viewBox="0 0 24 24"><path d="M7 7h11"/><path d="m15 4 3 3-3 3"/><path d="M17 17H6"/><path d="m9 14-3 3 3 3"/></svg>
+        Transfers
+      </button>
+      <button class="nav-link" type="button" data-view-link="transactions" title="Transactions">
+        <svg viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        Transactions
+      </button>
+      <button class="nav-link" type="button" data-view-link="cards" title="Cards">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        Cards
+      </button>
+      <button class="nav-link" type="button" data-view-link="insights" title="Insights">
+        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></svg>
+        Insights
+      </button>
+      <button class="nav-link" type="button" data-view-link="settings" title="Settings">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.06.06a2.1 2.1 0 1 1-2.98 2.98l-.06-.06A1.8 1.8 0 0 0 15 19.4a1.8 1.8 0 0 0-1 .6l-.04.04a2.1 2.1 0 1 1-2.98-2.98l.06-.06A1.8 1.8 0 0 0 10.6 15a1.8 1.8 0 0 0-1.98-.36l-.08.03a2.1 2.1 0 1 1-1.6-3.88l.08-.03A1.8 1.8 0 0 0 8.1 9a1.8 1.8 0 0 0-.6-1l-.04-.04a2.1 2.1 0 1 1 2.98-2.98l.06.06A1.8 1.8 0 0 0 12 4.6a1.8 1.8 0 0 0 1-.6l.04-.04a2.1 2.1 0 1 1 2.98 2.98l-.06.06A1.8 1.8 0 0 0 15.4 9c0 .75.44 1.43 1.12 1.72l.08.03a2.1 2.1 0 1 1-1.6 3.88l-.08-.03A1.8 1.8 0 0 0 15 15Z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <button class="logout" type="button" id="logoutBtn">Sign out</button>
+  </aside>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Online banking dashboard</p>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" type="button" title="Notifications" id="notifyBtn">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+        <button class="user-pill" type="button" data-view-link="settings" title="Profile">
+          <span id="userInitials">CC</span>
+          <div>
+            <strong id="userName">Cash Chain User</strong>
+            <small id="userEmail">user@cashchain.com</small>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <section class="view active" id="overview">
+      <div class="hero-grid">
+        <article class="balance-panel interactive-card">
+          <div class="balance-head">
+            <div>
+              <p>Available balance</p>
+              <h2 id="balanceValue">$0</h2>
+            </div>
+            <div class="balance-tools">
+              <button class="card-icon-button" type="button" title="Toggle balance" id="toggleBalanceBtn">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <span class="status-pill" id="cardStatus">Card active</span>
+            </div>
+          </div>
+          <div class="account-line">
+            <span>Account number</span>
+            <button type="button" id="copyAccountBtn">1024 883 013</button>
+          </div>
+          <div class="card-strip">
+            <span>Cash Chain Platinum</span>
+            <strong id="maskedCard">5522 01** **** 8304</strong>
+          </div>
+        </article>
+
+        <article class="panel quick-panel">
+          <div class="panel-head">
+            <h2>Quick actions</h2>
+            <span class="live-dot">Live</span>
+          </div>
+          <div class="quick-actions">
+            <button type="button" data-view-link="transfers">
+              <svg viewBox="0 0 24 24"><path d="M7 7h11"/><path d="m15 4 3 3-3 3"/><path d="M17 17H6"/><path d="m9 14-3 3 3 3"/></svg>
+              Transfer
+            </button>
+            <button type="button" data-modal="depositModal">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              Deposit
+            </button>
+            <button type="button" data-modal="billModal">
+              <svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2Z"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>
+              Bills
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Recent activity</h2>
+            <button type="button" class="text-button" data-view-link="transactions">View all</button>
+          </div>
+          <div class="transaction-list" id="recentTransactions"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Monthly summary</h2>
+          </div>
+          <div class="summary-list" id="summaryList"></div>
+        </article>
+      </div>
+
+    </section>
+
+    <section class="view" id="transfers">
+      <div class="transfer-layout">
+        <article class="panel transfer-panel">
+          <div class="panel-head">
+            <h2>Send money</h2>
+            <span class="soft-pill">Dollar transfers</span>
+          </div>
+          <form id="transferForm" class="form-grid">
+            <label>Bank search
+              <div class="combo-box">
+                <input type="search" id="bankSearch" placeholder="Search 40+ banks" autocomplete="off" required>
+                <input type="hidden" id="selectedBank">
+                <div class="bank-results" id="bankResults"></div>
+              </div>
+            </label>
+            <label>Recipient name
+              <input type="text" id="transferName" placeholder="Recipient full name" required>
+            </label>
+            <label>Account number
+              <input type="text" id="transferAccount" inputmode="numeric" placeholder="0123456789" required>
+            </label>
+            <label>Amount
+              <input type="number" id="transferAmount" min="1" step="1" placeholder="250" required>
+            </label>
+            <label>Narration
+              <input type="text" id="transferNote" placeholder="Optional note">
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="saveRecipient" checked>
+              Save recipient as beneficiary
+            </label>
+            <button class="primary-button" type="submit">Send transfer</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Saved recipients</h2>
+            <span id="bankCount">Search enabled</span>
+          </div>
+          <div class="beneficiary-list" id="transferBeneficiaryList"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="transactions">
+      <article class="panel">
+        <div class="panel-head tools-head">
+          <h2>All transactions</h2>
+          <div class="filters">
+            <input type="search" id="transactionSearch" placeholder="Search activity">
+            <select id="transactionFilter">
+              <option value="all">All</option>
+              <option value="credit">Credits</option>
+              <option value="debit">Debits</option>
+            </select>
+          </div>
+        </div>
+        <div class="transaction-list" id="allTransactions"></div>
+      </article>
+    </section>
+
+    <section class="view" id="cards">
+      <div class="cards-grid">
+        <article class="bank-card interactive-card">
+          <span>Cash Chain Platinum</span>
+          <strong id="cardBalance">$0</strong>
+          <p id="cardNumber">5522 0188 3641 8304</p>
+          <div>
+            <small id="cardHolder">CASH CHAIN USER</small>
+            <small>09/29</small>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Card controls</h2>
+          <label class="switch-row"><span>Freeze debit card</span><input type="checkbox" id="freezeCard"></label>
+          <label class="switch-row"><span>Online payments</span><input type="checkbox" id="onlinePayments" checked></label>
+          <label class="switch-row"><span>ATM withdrawals</span><input type="checkbox" id="atmWithdrawals" checked></label>
+          <label class="switch-row"><span>International payments</span><input type="checkbox" id="internationalPayments" checked></label>
+        </article>
+      </div>
+      <div class="wide-grid">
+        <article class="panel">
+          <h2>Card limits</h2>
+          <div class="limit-list">
+            <div><span>Daily transfer</span><strong>$250,000</strong><i style="--fill:18%"></i></div>
+            <div><span>Online spend</span><strong>$100,000</strong><i style="--fill:24%"></i></div>
+            <div><span>ATM cash</span><strong>$25,000</strong><i style="--fill:12%"></i></div>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Security checks</h2>
+          <div class="security-grid">
+            <span>2FA enabled</span>
+            <span>Device trusted</span>
+            <span>PIN protected</span>
+            <span>Fraud alerts on</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="insights">
+      <div class="insight-grid">
+        <article class="panel">
+          <h2>Spending trend</h2>
+          <div class="chart-bars" id="chartBars"></div>
+        </article>
+        <article class="panel">
+          <h2>Cash flow health</h2>
+          <div class="health-ring"><span id="healthScore">92%</span></div>
+          <p class="muted-text">Your income is staying ahead of spending. Keep emergency savings above 20%.</p>
+        </article>
+      </div>
+      <div class="wide-grid">
+        <article class="panel">
+          <h2>Exchange desk</h2>
+          <div class="exchange-grid">
+            <div><span>USD / EUR</span><strong>0.92</strong></div>
+            <div><span>USD / GBP</span><strong>0.79</strong></div>
+            <div><span>USD / CAD</span><strong>1.37</strong></div>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Budget alerts</h2>
+          <div class="alert-list">
+            <p>Dining is 64% of its monthly budget.</p>
+            <p>Subscriptions renew in 3 days.</p>
+            <p>Travel goal needs $420 this month.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="settings">
+      <div class="settings-grid">
+        <article class="panel profile-card">
+          <h2>Profile</h2>
+          <div class="profile-hero">
+            <span id="profileAvatar">CC</span>
+            <div>
+              <strong id="profileDisplayName">Cash Chain User</strong>
+              <small id="profileDisplayEmail">user@cashchain.com</small>
+            </div>
+          </div>
+          <div class="profile-meta">
+            <p><span>Phone</span><strong id="profileDisplayPhone">Not added</strong></p>
+            <p><span>Account</span><strong id="profileDisplayAccount">1024 8830</strong></p>
+          </div>
+          <h2>Edit profile</h2>
+          <form id="profileForm" class="form-grid">
+            <label>Full name<input type="text" id="profileName" required></label>
+            <label>Email address<input type="email" id="profileEmail" required></label>
+            <label>Phone number
+              <div class="phone-row">
+                <select id="profilePhoneRegion" class="phone-region-select">
+                  <option value="+1">🇺🇸 +1</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+234" selected>🇳🇬 +234</option>
+                  <option value="+27">🇿🇦 +27</option>
+                  <option value="+233">🇬🇭 +233</option>
+                  <option value="+254">🇰🇪 +254</option>
+                  <option value="+49">🇩🇪 +49</option>
+                  <option value="+33">🇫🇷 +33</option>
+                  <option value="+91">🇮🇳 +91</option>
+                  <option value="+86">🇨🇳 +86</option>
+                  <option value="+81">🇯🇵 +81</option>
+                  <option value="+55">🇧🇷 +55</option>
+                  <option value="+52">🇲🇽 +52</option>
+                  <option value="+61">🇦🇺 +61</option>
+                  <option value="+971">🇦🇪 +971</option>
+                  <option value="+966">🇸🇦 +966</option>
+                  <option value="+20">🇪🇬 +20</option>
+                  <option value="+212">🇲🇦 +212</option>
+                  <option value="+225">🇨🇮 +225</option>
+                  <option value="+221">🇸🇳 +221</option>
+                </select>
+                <input type="tel" id="profilePhone" placeholder="8012345678">
+              </div>
+            </label>
+            <button class="primary-button" type="submit">Save profile</button>
+          </form>
+        </article>
+        <article class="panel">
+          <h2>Beneficiaries</h2>
+          <div class="beneficiary-list" id="beneficiaryList"></div>
+        </article>
+      </div>
+
+      <div class="wide-grid danger-zone-grid" style="margin-top:18px">
+        <article class="panel danger-zone-panel">
+          <h2 class="danger-title">Account management</h2>
+          <p class="muted-text" style="margin:10px 0 18px">These actions affect your account access and data. Please read carefully before proceeding.</p>
+          <div class="danger-actions">
+            <div class="danger-action-card">
+              <div>
+                <strong>Disable account</strong>
+                <p class="muted-text">Temporarily suspend your account. You can re-enable it later by contacting support.</p>
+              </div>
+              <button type="button" class="danger-btn-soft" id="disableAccountBtn">
+                <svg viewBox="0 0 24 24"><path d="M18.36 6.64A9 9 0 1 1 5.64 5.64"/><path d="M12 2v10"/></svg>
+                Disable account
+              </button>
+            </div>
+            <div class="danger-action-card">
+              <div>
+                <strong>Delete account</strong>
+                <p class="muted-text">Permanently delete your account and all associated data. This cannot be undone.</p>
+              </div>
+              <button type="button" class="danger-btn-hard" id="deleteAccountBtn">
+                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                Delete account
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-nav" aria-label="Mobile navigation">
+    <button class="active" type="button" data-view-link="overview" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></button>
+    <button type="button" data-view-link="transfers" title="Send"><svg viewBox="0 0 24 24"><path d="M7 7h11"/><path d="m15 4 3 3-3 3"/><path d="M17 17H6"/><path d="m9 14-3 3 3 3"/></svg></button>
+    <button type="button" data-view-link="transactions" title="Activity"><svg viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></button>
+    <button type="button" data-view-link="cards" title="Cards"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></button>
+    <button type="button" data-view-link="insights" title="Stats"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></svg></button>
+    <button type="button" id="mobileLogoutBtn" title="Sign out">
+    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+  </button>
+  </div>
+
+  <div class="modal" id="depositModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-modal" type="button" data-close-modal>&times;</button>
+      <h2>Deposit funds</h2>
+      <div class="paypal-address-box">
+        <div class="paypal-address-label">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;color:#00c853"><path d="M20.067 8.478c.492.315.844.825.983 1.39.302 1.25-.303 2.5-1.425 3.085-.337.174-.71.262-1.09.258H17.2l-.38 2.412H14.9l1.18-7.5h3.1c.34 0 .667.065.978.185.105.04.206.088.302.143l.607.027Z"/><path d="M8.467 8.478c.492.315.844.825.983 1.39.302 1.25-.303 2.5-1.425 3.085-.337.174-.71.262-1.09.258H5.6L5.22 15.623H3.3l1.18-7.5h3.1c.34 0 .667.065.978.185.105.04.206.088.302.143l.607.027Z"/><path d="M14.3 8.478c.492.315.844.825.983 1.39.302 1.25-.303 2.5-1.425 3.085-.337.174-.71.262-1.09.258H11.44l-.38 2.412H9.14l1.18-7.5h3.1c.34 0 .667.065.978.185.105.04.206.088.302.143l.6.027Z"/></svg>
+          Send to this PayPal address
+        </div>
+        <div class="paypal-copy-row">
+          <span id="paypalAddressText">payments@cashchain.com</span>
+          <button type="button" id="copyPaypalBtn" class="copy-paypal-btn">Copy</button>
+        </div>
+      </div>
+      <form id="depositForm" class="form-grid">
+        <label>Amount<input type="number" id="depositAmount" min="1" step="1" placeholder="1000" required></label>
+        <label class="check-row transfer-confirm">
+          <input type="checkbox" id="depositTransferred" required>
+          I've transferred the money from PayPal
+        </label>
+        <button class="primary-button" type="submit">Add funds</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="billModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-modal" type="button" data-close-modal>&times;</button>
+      <h2>Pay bill</h2>
+      <form id="billForm" class="form-grid">
+        <label>Bill type
+          <select id="billType">
+            <option>Electricity</option>
+            <option>Internet</option>
+            <option>Mobile top-up</option>
+            <option>Cable TV</option>
+            <option>Insurance</option>
+          </select>
+        </label>
+        <label>Customer ID or phone<input type="text" id="billCustomer" placeholder="Customer reference" required></label>
+        <label>Amount<input type="number" id="billAmount" min="1" step="1" placeholder="85" required></label>
+        <button class="primary-button" type="submit">Pay bill</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'cashChainDashboardV3';
+    const SESSION_KEY = 'cashChainSession';
+
+    const BANKS = [
+      'Cash Chain Bank', 'Chase Bank', 'Bank of America', 'Wells Fargo', 'Citibank', 'Capital One',
+      'U.S. Bank', 'PNC Bank', 'TD Bank', 'Truist Bank', 'Goldman Sachs Bank', 'Morgan Stanley Private Bank',
+      'American Express National Bank', 'Ally Bank', 'Discover Bank', 'Synchrony Bank', 'Fifth Third Bank',
+      'KeyBank', 'Citizens Bank', 'Regions Bank', 'Huntington Bank', 'M&T Bank', 'BMO Bank', 'First Citizens Bank',
+      'Santander Bank', 'Comerica Bank', 'Zions Bank', 'SoFi Bank', 'Varo Bank', 'Chime Financial',
+      'Revolut Bank', 'Wise Business', 'Monzo Bank', 'Starling Bank', 'Barclays', 'HSBC', 'Lloyds Bank',
+      'NatWest', 'Deutsche Bank', 'BNP Paribas', 'Standard Chartered', 'Zenith Bank', 'GTBank',
+      'Access Bank', 'First Bank', 'UBA', 'Fidelity Bank', 'Stanbic IBTC', 'Wema Bank', 'Sterling Bank'
+    ];
+
+    function uid() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return `cc-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    const starterState = {
+      profile: {
+        name: 'Cash Chain User',
+        email: 'user@cashchain.com',
+        phone: '+1 555 010 4400',
+        account: '1024 883 013',
+        card: '5522 0188 3641 8304'
+      },
+      balance: 100,
+      hideBalance: false,
+      cardFrozen: false,
+      onlinePayments: true,
+      atmWithdrawals: true,
+      internationalPayments: true,
+      beneficiaries: [],
+      goals: [],
+      transactions: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      const session = readSession();
+      const key = getStorageKey(session?.email);
+      const saved = localStorage.getItem(key);
+      const hasSavedState = Boolean(saved);
+      let next = saved ? JSON.parse(saved) : starterState;
+      next = {
+        ...starterState,
+        ...next,
+        profile: { ...starterState.profile, ...(next.profile || {}) },
+        beneficiaries: next.beneficiaries || starterState.beneficiaries,
+        goals: next.goals || starterState.goals,
+        transactions: next.transactions || starterState.transactions
+      };
+      if (session) {
+        next.profile.name = session.displayName || next.profile.name;
+        next.profile.email = session.email || next.profile.email;
+        next.profile.phone = session.phone || next.profile.phone;
+        if (!hasSavedState) next.profile.account = generateAccountNumber(session.email);
+      }
+      return next;
+    }
+
+    function getStorageKey(email) {
+      return `${STORAGE_KEY}:${(email || 'guest').toLowerCase()}`;
+    }
+
+    function generateAccountNumber(email) {
+      let hash = 0;
+      const value = String(email || 'cash-chain');
+      for (let i = 0; i < value.length; i++) hash = ((hash << 5) - hash) + value.charCodeAt(i);
+      const number = String(Math.abs(hash) % 9000000000 + 1000000000);
+      return `${number.slice(0, 4)} ${number.slice(4, 7)} ${number.slice(7)}`;
+    }
+
+    function readSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY));
+      } catch {
+        return null;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(getStorageKey(state.profile.email), JSON.stringify(state));
+    }
+
+    function money(amount) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+      }).format(Number(amount || 0));
+    }
+
+    function alertBox(icon, title, text) {
+      if (window.Swal) {
+        Swal.fire({
+          icon,
+          title,
+          text,
+          background: '#111827',
+          color: '#fff',
+          confirmButtonColor: '#00c853'
+        });
+      } else {
+        showToast(text || title);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function render() {
+      const hidden = state.hideBalance;
+      const balanceText = hidden ? '$****' : money(state.balance);
+      const initials = state.profile.name.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase() || 'CC';
+
+      document.getElementById('balanceValue').textContent = balanceText;
+      document.getElementById('cardBalance').textContent = balanceText;
+      document.getElementById('userInitials').textContent = initials;
+      document.getElementById('userName').textContent = state.profile.name;
+      document.getElementById('userEmail').textContent = state.profile.email;
+      document.getElementById('profileName').value = state.profile.name;
+      document.getElementById('profileEmail').value = state.profile.email;
+      // Populate phone region select and local number
+      (function() {
+        const fullPhone = state.profile.phone || '';
+        const regionSelect = document.getElementById('profilePhoneRegion');
+        const phoneInput = document.getElementById('profilePhone');
+        const regions = Array.from(regionSelect.options).map(o => o.value).sort((a,b) => b.length - a.length);
+        let matched = false;
+        for (const r of regions) {
+          if (fullPhone.startsWith(r + ' ')) {
+            regionSelect.value = r;
+            phoneInput.value = fullPhone.slice(r.length + 1);
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) phoneInput.value = fullPhone;
+      })();
+      document.getElementById('profileAvatar').textContent = initials;
+      document.getElementById('profileDisplayName').textContent = state.profile.name;
+      document.getElementById('profileDisplayEmail').textContent = state.profile.email;
+      document.getElementById('profileDisplayPhone').textContent = state.profile.phone || 'Not added';
+      document.getElementById('profileDisplayAccount').textContent = state.profile.account;
+      document.getElementById('copyAccountBtn').textContent = state.profile.account;
+      document.getElementById('cardNumber').textContent = state.profile.card;
+      document.getElementById('cardHolder').textContent = state.profile.name.toUpperCase();
+      document.getElementById('maskedCard').textContent = maskCard(state.profile.card);
+      document.getElementById('freezeCard').checked = state.cardFrozen;
+      document.getElementById('onlinePayments').checked = state.onlinePayments;
+      document.getElementById('atmWithdrawals').checked = state.atmWithdrawals;
+      document.getElementById('internationalPayments').checked = state.internationalPayments;
+      document.getElementById('cardStatus').textContent = state.cardFrozen ? 'Card frozen' : 'Card active';
+      document.getElementById('cardStatus').classList.toggle('danger', state.cardFrozen);
+
+      renderTransactions();
+      renderBeneficiaries();
+      renderSummary();
+      renderBanks();
+      renderChart();
+      saveState();
+    }
+
+    function sumBy(type) {
+      return state.transactions.filter(tx => tx.type === type).reduce((total, tx) => total + Number(tx.amount || 0), 0);
+    }
+
+    function maskCard(card) {
+      const clean = card.replace(/\s/g, '');
+      return `${clean.slice(0, 4)} ${clean.slice(4, 6)}** **** ${clean.slice(-4)}`;
+    }
+
+    function transactionRow(tx) {
+      const sign = tx.type === 'credit' ? '+' : '-';
+      const date = new Date(tx.date).toLocaleString();
+      return `
+        <div class="transaction-row">
+          <div class="transaction-left">
+            <span class="transaction-icon ${tx.type}">
+              <svg viewBox="0 0 24 24">${tx.type === 'credit' ? '<path d="M12 5v14"/><path d="M5 12h14"/>' : '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'}</svg>
+            </span>
+            <div>
+              <strong>${tx.title}</strong>
+              <small>${tx.note || date}</small>
+            </div>
+          </div>
+          <div class="transaction-amount ${tx.type}">
+            <strong>${sign} ${money(tx.amount)}</strong>
+            <small>${date}</small>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTransactions() {
+      const search = document.getElementById('transactionSearch')?.value.toLowerCase() || '';
+      const filter = document.getElementById('transactionFilter')?.value || 'all';
+      const filtered = state.transactions.filter(tx => {
+        const matchesType = filter === 'all' || tx.type === filter;
+        const matchesSearch = `${tx.title} ${tx.note}`.toLowerCase().includes(search);
+        return matchesType && matchesSearch;
+      });
+      document.getElementById('recentTransactions').innerHTML = state.transactions.slice(0, 5).map(transactionRow).join('') || emptyState('No transactions yet.');
+      document.getElementById('allTransactions').innerHTML = filtered.map(transactionRow).join('') || emptyState('No matching transactions.');
+    }
+
+    function renderBeneficiaries() {
+      const hasTransactions = state.transactions.length > 0;
+      const html = hasTransactions
+        ? (state.beneficiaries.map(person => `
+            <div class="beneficiary-row">
+              <span>${person.name.slice(0, 2).toUpperCase()}</span>
+              <div>
+                <strong>${person.name}</strong>
+                <small>${person.bank} - ${person.account}</small>
+              </div>
+              <button type="button" data-send-to="${person.id}">Send</button>
+            </div>
+          `).join('') || emptyState('No saved beneficiaries yet. Save a recipient during transfer.'))
+        : `<div class="beneficiary-locked">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <strong>No recipients yet</strong>
+            <p>Beneficiaries will appear here once you complete your first transfer.</p>
+          </div>`;
+      document.getElementById('beneficiaryList').innerHTML = html;
+      document.getElementById('transferBeneficiaryList').innerHTML = html;
+    }
+
+    function renderSummary() {
+      const debits = state.transactions.filter(tx => tx.type === 'debit');
+      const groups = debits.reduce((acc, tx) => {
+        const key = tx.title.includes('Bill') ? 'Bills' : tx.title.includes('Transfer') ? 'Transfers' : 'Card spend';
+        acc[key] = (acc[key] || 0) + tx.amount;
+        return acc;
+      }, {});
+      document.getElementById('summaryList').innerHTML = ['Transfers', 'Bills', 'Card spend'].map(name => `
+        <div class="summary-row">
+          <span>${name}</span>
+          <strong>${money(groups[name] || 0)}</strong>
+        </div>
+      `).join('');
+    }
+
+    function renderSchedule() {
+      const items = [
+        ['Netflix', '$18', 'Tomorrow'],
+        ['Rent transfer', '$1,400', 'Jun 1'],
+        ['Insurance', '$120', 'Jun 5'],
+        ['Cloud storage', '$11', 'Jun 8']
+      ];
+      document.getElementById('scheduleList').innerHTML = items.map(item => `
+        <div class="schedule-row"><span>${item[0]}</span><strong>${item[1]}</strong><small>${item[2]}</small></div>
+      `).join('');
+    }
+
+    function renderBanks(query = '') {
+      const q = query.toLowerCase();
+      const matches = BANKS.filter(bank => bank.toLowerCase().includes(q));
+      const resultHtml = matches.slice(0, 10).map(bank => `<button type="button" data-bank="${bank}">${bank}</button>`).join('');
+      document.getElementById('bankResults').innerHTML = resultHtml || '<p>No banks found</p>';
+      document.getElementById('bankCount').textContent = `${matches.length} banks available`;
+    }
+
+    function renderChart() {
+      const values = [40, 62, 28, 74, 52, 88, 46, 68];
+      document.getElementById('chartBars').innerHTML = values.map((value, index) => `
+        <span style="--height:${value}%"><small>${['M', 'T', 'W', 'T', 'F', 'S', 'S', 'N'][index]}</small></span>
+      `).join('');
+    }
+
+    function emptyState(text) {
+      return `<div class="empty-state">${text}</div>`;
+    }
+
+    function addTransaction(type, title, amount, note) {
+      const value = Number(amount);
+      if (!Number.isFinite(value) || value <= 0) {
+        alertBox('warning', 'Invalid amount', 'Enter a valid dollar amount.');
+        return false;
+      }
+      if (type === 'debit' && state.balance < value) {
+        alertBox('error', 'Insufficient balance', 'Your Cash Chain balance cannot cover this payment.');
+        return false;
+      }
+      if (type === 'debit' && state.cardFrozen) {
+        alertBox('warning', 'Card is frozen', 'Unfreeze your card before sending money.');
+        return false;
+      }
+      state.balance += type === 'credit' ? value : -value;
+      state.transactions.unshift({
+        id: uid(),
+        type,
+        title,
+        amount: value,
+        note,
+        date: new Date().toISOString()
+      });
+      render();
+      return true;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.getElementById(id).setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function switchView(id) {
+      document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === id));
+      document.querySelectorAll('[data-view-link]').forEach(link => link.classList.toggle('active', link.dataset.viewLink === id));
+      document.getElementById('pageTitle').textContent = id.charAt(0).toUpperCase() + id.slice(1);
+      window.location.hash = id;
+    }
+
+    function chooseBank(bank) {
+      document.getElementById('bankSearch').value = bank;
+      document.getElementById('selectedBank').value = bank;
+      document.getElementById('bankResults').classList.remove('open');
+      showToast(`${bank} selected`);
+    }
+
+    document.querySelectorAll('[data-view-link]').forEach(button => {
+      button.addEventListener('click', () => switchView(button.dataset.viewLink));
+    });
+
+    document.querySelectorAll('[data-modal]').forEach(button => {
+      button.addEventListener('click', () => openModal(button.dataset.modal));
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(button => {
+      button.addEventListener('click', () => closeModal(button.closest('.modal')));
+    });
+
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', event => {
+        if (event.target === modal) closeModal(modal);
+      });
+    });
+
+    document.getElementById('bankSearch').addEventListener('input', event => {
+      document.getElementById('selectedBank').value = '';
+      document.getElementById('bankResults').classList.add('open');
+      renderBanks(event.target.value);
+    });
+
+    document.getElementById('bankSearch').addEventListener('focus', () => {
+      document.getElementById('bankResults').classList.add('open');
+      renderBanks(document.getElementById('bankSearch').value);
+    });
+
+    document.getElementById('bankResults').addEventListener('click', event => {
+      const button = event.target.closest('[data-bank]');
+      if (button) chooseBank(button.dataset.bank);
+    });
+
+    document.getElementById('depositForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const amount = document.getElementById('depositAmount').value;
+      const transferred = document.getElementById('depositTransferred').checked;
+      if (!transferred) {
+        alertBox('warning', 'Transfer confirmation needed', 'Tick the checkbox after you have transferred the money.');
+        return;
+      }
+      if (addTransaction('credit', 'PayPal Deposit', amount, 'Deposited via PayPal')) {
+        event.target.reset();
+        closeModal(document.getElementById('depositModal'));
+        alertBox('success', 'Deposit successful', `${money(amount)} has been added to your balance.`);
+      }
+    });
+
+    document.getElementById('transferForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const bank = document.getElementById('selectedBank').value || document.getElementById('bankSearch').value;
+      const name = document.getElementById('transferName').value.trim();
+      const account = document.getElementById('transferAccount').value.trim();
+      const amount = document.getElementById('transferAmount').value;
+      const note = document.getElementById('transferNote').value || `To ${name} at ${bank}`;
+
+      if (!BANKS.includes(bank)) {
+        alertBox('warning', 'Choose a bank', 'Search and select a bank from the bank list.');
+        return;
+      }
+      if (!/^\d{10}$/.test(account)) {
+        alertBox('warning', 'Check account number', 'Account number must be exactly 10 digits.');
+        return;
+      }
+      if (state.balance < 10000) {
+        alertBox('error', 'Minimum balance required', `You need at least $10,000 in your account to make a transfer. Your current balance is ${money(state.balance)}. Please deposit more funds.`);
+        return;
+      }
+
+      if (addTransaction('debit', 'Bank Transfer', amount, note)) {
+        if (document.getElementById('saveRecipient').checked) {
+          state.beneficiaries.unshift({ id: uid(), name, bank, account });
+        }
+        event.target.reset();
+        render();
+        alertBox('success', 'Transfer completed', `${money(amount)} was sent to ${name}.`);
+      }
+    });
+
+    document.getElementById('billForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const billType = document.getElementById('billType').value;
+      const customer = document.getElementById('billCustomer').value;
+      const amount = document.getElementById('billAmount').value;
+      if (addTransaction('debit', `${billType} Bill`, amount, customer)) {
+        event.target.reset();
+        closeModal(document.getElementById('billModal'));
+        alertBox('success', 'Bill paid', `${billType} payment of ${money(amount)} is complete.`);
+      }
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const region = document.getElementById('profilePhoneRegion').value;
+      const phoneLocal = document.getElementById('profilePhone').value.trim();
+      const fullPhone = phoneLocal ? `${region} ${phoneLocal}` : '';
+      state.profile.name = document.getElementById('profileName').value;
+      state.profile.email = document.getElementById('profileEmail').value;
+      state.profile.phone = fullPhone;
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ displayName: state.profile.name, email: state.profile.email, phone: state.profile.phone }));
+      const profiles = JSON.parse(localStorage.getItem('cashChainProfiles') || '{}');
+      profiles[state.profile.email.toLowerCase()] = {
+        displayName: state.profile.name,
+        email: state.profile.email,
+        phone: state.profile.phone
+      };
+      localStorage.setItem('cashChainProfiles', JSON.stringify(profiles));
+      render();
+      alertBox('success', 'Profile updated', 'Your account details were saved.');
+    });
+
+    function handleBeneficiarySend(event) {
+      const target = event.target.closest('[data-send-to]');
+      if (!target) return;
+      const person = state.beneficiaries.find(item => item.id === target.dataset.sendTo);
+      switchView('transfers');
+      chooseBank(person.bank);
+      document.getElementById('transferName').value = person.name;
+      document.getElementById('transferAccount').value = person.account;
+      document.getElementById('transferAmount').focus();
+    }
+
+    document.getElementById('beneficiaryList').addEventListener('click', handleBeneficiarySend);
+    document.getElementById('transferBeneficiaryList').addEventListener('click', handleBeneficiarySend);
+
+    document.getElementById('copyPaypalBtn').addEventListener('click', async () => {
+      const addr = document.getElementById('paypalAddressText').textContent;
+      try {
+        await navigator.clipboard.writeText(addr);
+        const btn = document.getElementById('copyPaypalBtn');
+        btn.textContent = 'Copied!';
+        btn.style.background = 'rgba(0,200,83,0.25)';
+        setTimeout(() => { btn.textContent = 'Copy'; btn.style.background = ''; }, 2000);
+      } catch {
+        showToast('payments@cashchain.com');
+      }
+    });
+
+    document.getElementById('copyAccountBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(state.profile.account.replace(/\s/g, ''));
+        alertBox('success', 'Copied', 'Account number copied to clipboard.');
+      } catch {
+        showToast(state.profile.account);
+      }
+    });
+
+    document.getElementById('toggleBalanceBtn').addEventListener('click', () => {
+      state.hideBalance = !state.hideBalance;
+      render();
+    });
+
+    document.getElementById('notifyBtn').addEventListener('click', () => {
+      alertBox('info', 'Notifications', 'No new security alerts. Your account is protected.');
+    });
+
+    document.getElementById('freezeCard').addEventListener('change', event => {
+      state.cardFrozen = event.target.checked;
+      render();
+      alertBox('info', state.cardFrozen ? 'Card frozen' : 'Card active', state.cardFrozen ? 'Transfers and card spending are paused.' : 'Your card is ready for payments.');
+    });
+
+    ['onlinePayments', 'atmWithdrawals', 'internationalPayments'].forEach(id => {
+      document.getElementById(id).addEventListener('change', event => {
+        state[id] = event.target.checked;
+        render();
+      });
+    });
+
+    document.getElementById('transactionSearch').addEventListener('input', renderTransactions);
+    document.getElementById('transactionFilter').addEventListener('change', renderTransactions);
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      const overlay = document.getElementById('signoutOverlay');
+      overlay.classList.add('visible');
+
+      // Canvas particle animation
+      const canvas = document.getElementById('signoutCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const particles = Array.from({ length: 60 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.5 + 0.5,
+        dx: (Math.random() - 0.5) * 0.6,
+        dy: (Math.random() - 0.5) * 0.6,
+        alpha: Math.random() * 0.5 + 0.1
+      }));
+      let animFrame;
+      function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 200, 83, ${p.alpha})`;
+          ctx.fill();
+          p.x += p.dx; p.y += p.dy;
+          if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+        });
+        animFrame = requestAnimationFrame(drawParticles);
+      }
+      drawParticles();
+
+      // Message stages
+      const stages = [
+        'Securing your session…',
+        'Clearing account data…',
+        'Revoking access tokens…',
+        'Signing you out safely…'
+      ];
+      const msgEl = document.getElementById('signoutMsg');
+      const progressBar = document.getElementById('signoutProgressBar');
+      let i = 0;
+      const totalDuration = 2800;
+      const stageInterval = totalDuration / stages.length;
+
+      // Animate progress bar
+      progressBar.style.transition = `width ${totalDuration}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+      requestAnimationFrame(() => { progressBar.style.width = '100%'; });
+
+      const interval = setInterval(() => {
+        i++;
+        if (i < stages.length) {
+          msgEl.style.opacity = '0';
+          setTimeout(() => { msgEl.textContent = stages[i]; msgEl.style.opacity = '1'; }, 280);
+        } else {
+          clearInterval(interval);
+        }
+      }, stageInterval);
+
+      setTimeout(() => {
+        cancelAnimationFrame(animFrame);
+        localStorage.removeItem(SESSION_KEY);
+        window.location.href = '../index.html';
+      }, totalDuration + 200);
+    });
+
+    if (window.location.hash) {
+      const target = window.location.hash.replace('#', '');
+      if (document.getElementById(target)) switchView(target);
+    }
+
+    document.getElementById('disableAccountBtn').addEventListener('click', () => {
+      Swal.fire({
+        title: 'Disable your account?',
+        html: '<p style="color:#94a3b8">Your account will be suspended. All transfers and payments will be paused. Contact support to re-enable it.</p>',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#f59e0b',
+        cancelButtonColor: '#374151',
+        confirmButtonText: 'Yes, disable it',
+        cancelButtonText: 'Cancel',
+        background: '#111827',
+        color: '#fff'
+      }).then(result => {
+        if (result.isConfirmed) {
+          state.cardFrozen = true;
+          saveState();
+          render();
+          Swal.fire({
+            icon: 'info',
+            title: 'Account disabled',
+            text: 'Your account has been suspended. Contact support@cashchain.com to re-enable access.',
+            background: '#111827',
+            color: '#fff',
+            confirmButtonColor: '#00c853'
+          });
+        }
+      });
+    });
+
+    document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+      Swal.fire({
+        title: 'Delete account permanently?',
+        html: '<p style="color:#fca5a5;font-weight:600">⚠️ This cannot be undone.</p><p style="color:#94a3b8;margin-top:8px">All your data, transaction history, and balance will be permanently erased.</p>',
+        icon: 'error',
+        showCancelButton: true,
+        confirmButtonColor: '#ef4444',
+        cancelButtonColor: '#374151',
+        confirmButtonText: 'Delete permanently',
+        cancelButtonText: 'Keep my account',
+        background: '#111827',
+        color: '#fff'
+      }).then(result => {
+        if (result.isConfirmed) {
+          Swal.fire({
+            title: 'Type DELETE to confirm',
+            input: 'text',
+            inputPlaceholder: 'DELETE',
+            inputAttributes: { autocomplete: 'off' },
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: '#374151',
+            confirmButtonText: 'Confirm deletion',
+            background: '#111827',
+            color: '#fff',
+            preConfirm: (value) => {
+              if (value !== 'DELETE') {
+                Swal.showValidationMessage('You must type DELETE exactly to confirm.');
+              }
+            }
+          }).then(final => {
+            if (final.isConfirmed) {
+              localStorage.removeItem(getStorageKey(state.profile.email));
+              localStorage.removeItem(SESSION_KEY);
+              Swal.fire({
+                icon: 'success',
+                title: 'Account deleted',
+                text: 'Your account has been permanently removed.',
+                background: '#111827',
+                color: '#fff',
+                confirmButtonColor: '#00c853',
+                allowOutsideClick: false
+              }).then(() => {
+                window.location.href = '../index.html';
+              });
+            }
+          });
+        }
+      });
+    });
+
+    // Login bonus popup (show once per session)
+    if (!sessionStorage.getItem('bonusShown')) {
+      sessionStorage.setItem('bonusShown', '1');
+      setTimeout(() => {
+        Swal.fire({
+          icon: 'success',
+          title: '🎉 Welcome Bonus!',
+          html: '<p style="font-size:18px;margin:8px 0">You have received a <strong style="color:#00c853;font-size:22px">$100</strong> login bonus!</p><p style="color:#94a3b8;font-size:13px">Credited to your Cash Chain account.</p>',
+          background: '#111827',
+          color: '#fff',
+          confirmButtonColor: '#00c853',
+          confirmButtonText: 'Awesome! 🚀',
+          showConfirmButton: true,
+          timer: 8000,
+          timerProgressBar: true
+        });
+      }, 800);
+    }
+
+    render();
+  </script>
+  <div class="signout-overlay" id="signoutOverlay">
+    <canvas class="signout-canvas" id="signoutCanvas"></canvas>
+    <div class="signout-card">
+      <div class="signout-rings">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="ring ring-4"></div>
+        <div class="signout-logo">CC</div>
+      </div>
+      <div class="signout-text-block">
+        <p class="signout-title">Signing out</p>
+        <p class="signout-msg" id="signoutMsg">Securing your session…</p>
+      </div>
+      <div class="signout-progress-track">
+        <div class="signout-progress-bar" id="signoutProgressBar"></div>
+      </div>
+      <div class="signout-dots">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

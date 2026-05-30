@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./CSS/sign in.css">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="login-screen" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-logo">
+        <div class="logo-icon">CC</div>
+        <h1>Cash Chain Bank</h1>
+        <p>Your money, your control</p>
+      </div>
+
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="sub">Sign in to your account</p>
+
+        <div class="error-msg" id="login-error"><span id="login-error-text"></span></div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input type="password" id="password" placeholder="Enter your password"
+              autocomplete="current-password" />
+            <span class="toggle-pw" onclick="togglePw('login-password', this)"></span>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="signIn">Sign In</button>
+
+        <div class="divider">
+          <span></span>
+          <p>or continue with</p><span></span>
+        </div>
+
+        <button class="btn-google" id="google">
+          <span class="google-icon">G</span> Continue with Google
+        </button>
+
+        <p class="auth-switch">
+          Don't have an account? <a onclick="showScreen('signup-screen')">Create one</a>
+        </p>
+
+        <p style="text-align:center;margin-top:12px;font-size:12px;">
+          <a onclick="showForgotModal()" style="color:var(--muted);cursor:pointer;text-decoration:underline;">Forgot
+            Password?</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    function showScreen(params) {
+      window.location.href = "./HTML/sign up.html"
+
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+    // import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjvkEY6veeA4tgrzsFO0MkcgDLBRJ1GkE",
+      authDomain: "cash-chain.firebaseapp.com",
+      projectId: "cash-chain",
+      storageBucket: "cash-chain.firebasestorage.app",
+      messagingSenderId: "661689906946",
+      appId: "1:661689906946:web:5018656b123f6a009ef41b"
+    };
+
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+
+    const auth = getAuth(app);
+
+
+    let signIn = document.getElementById("signIn");
+
+    signIn.addEventListener("click", async () => {
+
+      let userEmail = document.getElementById("email").value.trim();
+      let userPassword = document.getElementById("password").value.trim();
+
+      signInWithEmailAndPassword(auth, userEmail, userPassword)
+        .then((userCredential) => {
+          // Signed in
+          alert("Login successful")
+          console.log(userCredential);
+          const profiles = JSON.parse(localStorage.getItem("cashChainProfiles") || "{}");
+          const savedProfile = profiles[userEmail.toLowerCase()] || {};
+          localStorage.setItem("cashChainSession", JSON.stringify({
+            displayName: savedProfile.displayName || userCredential.user.displayName || userEmail.split("@")[0],
+            email: userCredential.user.email || userEmail,
+            phone: savedProfile.phone || ""
+          }));
+          window.location.href = "./HTML/Dash-board.html";
+
+          // const user = userCredential.user;
+
+        })
+        .catch((error) => {
+          console.log(error.code);
+          console.log(error.message);
+
+        });
+    });
+
+
+    // let google = document.getElementById('google');
+    // google.addEventListener("click", async () => {
+    //   await signOut(auth);
+    //   try {
+    //     console.log("Logout successfully");
+
+    //   } catch (error) {
+    //     console.log(error);
+
+    //   }
+    // })
+
+
+    //  const app = initializeApp(firebaseConfig);
+    // const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    let google = document.getElementById("google");
+    let displayUser = document.getElementById("display")
+    google.addEventListener('click', () => {
+      signInWithPopup(auth, provider)
+        .then((response) => {
+          console.log(response);
+          //     displayUser.innerHTML = `
+          //      <h1> Hello, ${response.user.displayName}</h1>
+          //     <img src="${response.user.photoURL}" alt="">
+          //     <p>${response.user.email}</p>
+
+          // `
+          localStorage.setItem("cashChainSession", JSON.stringify({
+            displayName: response.user.displayName || response.user.email.split("@")[0],
+            email: response.user.email
+          }));
+          window.location.href = "./HTML/Dash-board.html";
+
+        })
+        .catch(error => {
+          console.log("error:", error.message);
+
+        })
+
+
+    })
+
+
+
+  </script>
+</body>
+
+</html>

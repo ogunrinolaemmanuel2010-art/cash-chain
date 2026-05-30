@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../CSS/sign up.css">
+  <title>Document</title>
+</head>
+
+<body>
+  <!-- ─── SIGNUP SCREEN ─── -->
+  <div id="signup-screen" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-logo">
+        <div class="logo-icon">CC</div>
+        <h1>Cash Chain Bank</h1>
+        <p>Your money, your control</p>
+      </div>
+
+      <div class="auth-card">
+        <h2>Create Account</h2>
+        <p class="sub">Join thousands of smart savers</p>
+
+        <div class="error-msg" id="signup-error"><span id="signup-error-text"></span></div>
+        <div class="success-msg" id="signup-success"><span>Account created. Redirecting...</span></div>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <!-- <span class="input-icon">ID</span> -->
+            <input type="text" id="username" placeholder="e.g. Angri Torti" autocomplete="name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone number</label>
+          <div class="input-wrap">
+            <!-- <span class="input-icon">#</span> -->
+            <input type="text" id="phonenumber" placeholder="e.g. 123-456-7890" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <!-- <span class="input-icon">@</span> -->
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <!-- <span class="input-icon">#</span> -->
+            <input type="password" id="password" placeholder="At least 6 characters" autocomplete="new-password" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <!-- <span class="input-icon">#</span> -->
+            <input type="password" id="password" placeholder="Repeat your password" autocomplete="new-password" />
+          </div>
+        </div>
+
+        <button class="btn-primary" id="signup">Create Account</button>
+
+        <div class="divider">
+          <span></span>
+          <p>or continue with</p><span></span>
+        </div>
+
+        <button class="btn-google" onclick="handleGoogleLogin()">
+          <span class="google-icon">G</span> Continue with Google
+        </button>
+
+        <p class="auth-switch">
+          Already have an account? <a href="../index.html">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+    import { getAuth, createUserWithEmailAndPassword, sendEmailVerification } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjvkEY6veeA4tgrzsFO0MkcgDLBRJ1GkE",
+      authDomain: "cash-chain.firebaseapp.com",
+      projectId: "cash-chain",
+      storageBucket: "cash-chain.firebasestorage.app",
+      messagingSenderId: "661689906946",
+      appId: "1:661689906946:web:5018656b123f6a009ef41b"
+    };
+
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colref = collection(db, "users");
+    const auth = getAuth();
+
+    let signup = document.getElementById("signup");
+    signup.addEventListener("click", async (e) => {
+      let userName = document.getElementById("username").value.trim();
+      let userEmail = document.getElementById("email").value.trim();
+      let userPassword = document.getElementById("password").value.trim();
+      let userPhonenumber = document.getElementById("phonenumber").value.trim();
+
+
+      try {
+        const userCredentials = await createUserWithEmailAndPassword(auth, userEmail, userPassword);
+        const querysnapshot = await addDoc(colref, {
+          uid: userCredentials.user.uid,
+          username: userName,
+          email: userEmail,
+          password: userPassword,
+          phonenumber: userPhonenumber
+        })
+        // console.log(userCredentials);
+        console.log(querysnapshot);
+
+
+
+
+        await sendEmailVerification(auth.currentUser);
+
+        console.log("Email verified");
+
+        const profiles = JSON.parse(localStorage.getItem("cashChainProfiles") || "{}");
+        profiles[userEmail.toLowerCase()] = {
+          displayName: userName,
+          email: userEmail,
+          phone: userPhonenumber
+        };
+        localStorage.setItem("cashChainProfiles", JSON.stringify(profiles));
+        localStorage.setItem("cashChainSession", JSON.stringify(profiles[userEmail.toLowerCase()]));
+
+        window.location.href = "../index.html";
+
+
+
+      } catch (error) {
+        if (error.message === "Firebase: Error (auth/email-already-in-use).") {
+          alert("Email already in use. Please use a different email or sign in.");
+        }
+        // console.log(error.message);
+
+      }
+
+
+
+    })
+
+
+  </script>
+
+</body>
+
+</html>
